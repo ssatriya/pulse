@@ -1,0 +1,30 @@
+# Build output (Makefile builds to bin/)
+/bin/
+*.exe
+*.test
+*.out
+
+# Go tooling
+coverage.*
+*.coverprofile
+profile.cov
+go.work
+go.work.sum
+
+# Local env and secrets (docker compose / config)
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+*.pem
+*.key
+
+# Local data from docker volumes
+/data/
+/tmp/
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
