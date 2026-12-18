@@ -11,7 +11,7 @@ func TestOpen(t *testing.T) {
 	defer pool.Close()
 
 	var db, tz, app string
-	q := "SELECT current_database(), current_setting('TimeZone'), current('application_name')"
+	q := "SELECT current_database(), current_setting('TimeZone'), current_setting('application_name')"
 	if err := pool.QueryRow(t.Context(), q).Scan(&db, &tz, &app); err != nil {
 		t.Fatal(err)
 	}

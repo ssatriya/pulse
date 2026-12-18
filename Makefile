@@ -7,7 +7,7 @@ down:
 	docker compose down -v
 
 run-%:
-	go build -a bin/$* ./cmd/$*
+	go build -o bin/$* ./cmd/$*
 	exec bin/$*
 
 test:
