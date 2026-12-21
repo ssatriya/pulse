@@ -41,7 +41,7 @@ func (h *Handler) CreateOrganization(ctx context.Context, req *identityv1.Create
 	if err := h.store.Create(ctx, org); err != nil {
 		return nil, coded(err)
 	}
-	return &identityv1.GetOrganizationResponse{Organization: toProto(org)}, nil
+	return &identityv1.CreateOrganizationResponse{Organization: toProto(org)}, nil
 }
 
 // invalid is an error the caller can fix: it says what's wrong with the request

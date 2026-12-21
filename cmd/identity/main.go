@@ -7,9 +7,12 @@ import (
 	"os/signal"
 	"syscall"
 
+	"github.com/ssatriya/pulse/gen/pulse/identity/v1/identityv1connect"
+	"github.com/ssatriya/pulse/internal/identity"
 	"github.com/ssatriya/pulse/internal/platform/config"
 	"github.com/ssatriya/pulse/internal/platform/logs"
 	"github.com/ssatriya/pulse/internal/platform/postgres"
+	"github.com/ssatriya/pulse/internal/platform/rpc"
 	"github.com/ssatriya/pulse/internal/platform/server"
 )
 
@@ -38,5 +41,7 @@ func run() error {
 
 	srv := server.New(log)
 	srv.AddCheck("postgres", db.Ping)
+	orgs := identity.NewHandler(identity.NewMemoryStore())
+	srv.Handle(identityv1connect.NewOrganizationServiceHandler(orgs, rpc.HandlerOptions(log)))
 	return srv.Run(ctx, cfg.HTTPAddr, cfg.ShutdownTimeout)
 }
